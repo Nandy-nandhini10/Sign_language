@@ -1,0 +1,161 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-03T17:05:32.891Z",
+  "summary": "The diff adds a React+TS app shell with TanStack Router routes, i18n language selector scaffolding, seed data for gestures/books/lessons, speech-recognition and media-recorder hooks, and a Motoko canister that currently only stores user profiles with authorization. Several key BuildRequest requirements appear incomplete or not evidenced, especially backend APIs/data for gestures/books/progress, real webcam/landmark-based sign recognition, settings/device controls, and generated static assets usage.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Sign Language → Text & Voice module must use device webcam in-browser with real-time processing and a baseline pipeline: hand detection, landmark extraction, feature computation, and classification mapping; show live status and rolling history; include configurable mapping for A–Z, 0–9, and common words with “Not recognized yet” for unsupported.",
+      "reason": "The provided recognition hook explicitly simulates detection with randomness and calls feature extraction with a null placeholder; no evidence of webcam/hand landmark acquisition or a documented/configurable full mapping spanning A–Z and 0–9.",
+      "evidence": [
+        "frontend/src/hooks/useSignRecognition.ts"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Add TTS output for recognized signs with Speech ON/OFF toggle and selectable output language (en/ta/hi), with graceful fallback if voice not available.",
+      "reason": "No text-to-speech implementation or speech toggle wiring is shown in the diff; only speech-to-text is evidenced.",
+      "evidence": [
+        "frontend/src/hooks/useSpeechRecognition.ts",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Recorder module must record webcam video and microphone audio, keep a timestamped list with metadata, provide playback controls, and prevent conflicting operations.",
+      "reason": "A generic MediaRecorder hook exists, but there is no evidence of the required recorder UI (recording list, timestamps/metadata, playback controls, conflict prevention) in the provided diff summary.",
+      "evidence": [
+        "frontend/src/hooks/useMediaRecorder.ts",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Teaching/Learning module with step-by-step lessons (alphabets/numbers/words), practice mode using the same webcam recognition pipeline, and progress tracking saved/restored for signed-in users (guest session/local storage optional).",
+      "reason": "Lessons seed data exists, but there is no evidence of practice mode integration with real recognition nor any backend or persistence mechanism for per-user progress in the diff provided.",
+      "evidence": [
+        "frontend/src/data/lessons.ts",
+        "frontend/src/hooks/useSignRecognition.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Gesture Library module with visuals, multilingual meanings, search + filters (category and language meaning), and gesture data fetched from backend and cached client-side.",
+      "reason": "The frontend gesture library API returns local seed data and explicitly notes backend would be used “in production”; the backend canister shows no gesture storage or getGestures API.",
+      "evidence": [
+        "frontend/src/api/gestureLibraryApi.ts",
+        "frontend/src/data/gestureLibrarySeed.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Basic Language Books module (exact name “Basic Language Books”) with three books and specified sections; content served from backend data structures (extendable via single data source), and UI language dropdown updates headings/labels.",
+      "reason": "The frontend books API returns local seed data and explicitly notes backend would be used “in production”; the backend canister does not implement book storage or a getBooks API.",
+      "evidence": [
+        "frontend/src/api/booksApi.ts",
+        "frontend/src/data/booksSeed.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Accessibility & Settings panel providing dark mode, high contrast, large text, speech ON/OFF, and explicit camera/microphone enable/disable controls that affect Sign and Voice modules; dark mode persistence.",
+      "reason": "Only high-contrast and large-text DOM class application is evidenced; no camera/microphone enable/disable settings or speech toggle wiring is shown, and no persistence behavior is evidenced in the provided files.",
+      "evidence": [
+        "frontend/src/hooks/useApplyA11yTheme.ts",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Motoko backend must store/serve user profiles, lesson progress, gesture metadata, and books content; expose methods: getGestures (with filters/search), getBooks, getLessons, getUserProgress, saveUserProgress; designed for multilingual fields and documented with comments.",
+      "reason": "The backend/main.mo shown only defines and stores user profiles and provides profile get/save methods; no gesture/book/lesson/progress data structures or required query/update methods are present.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Place generated static images under frontend/public/assets/generated and reference them in Landing/Dashboard/module headers/cards with responsive behavior and alt text.",
+      "reason": "No generated image assets or UI references to frontend/public/assets/generated are shown in the diff summary.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "In-app “Docs” module/route (/dashboard/docs) and docs content rendered as a page.",
+      "reason": "REQ-13 asks for repository documentation (README/inside-repo docs). It does not request an in-app documentation page/route.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/docs/content.ts"
+      ]
+    },
+    {
+      "description": "Backend access-control initialization via secret token and authorization mixins.",
+      "reason": "BuildRequest does not specify adding an authorization framework, admin-token initialization, or permission checks for backend methods beyond the described data/API needs.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/api/booksApi.ts",
+    "frontend/src/api/gestureLibraryApi.ts",
+    "frontend/src/components/LanguageSelector.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/ModuleCard.tsx",
+    "frontend/src/components/NavBar.tsx",
+    "frontend/src/data/booksSeed.ts",
+    "frontend/src/data/gestureLibrarySeed.ts",
+    "frontend/src/data/lessons.ts",
+    "frontend/src/data/offlineTranslationDictionary.ts",
+    "frontend/src/docs/content.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useApplyA11yTheme.ts",
+    "frontend/src/hooks/useI18n.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useMediaRecorder.ts",
+    "frontend/src/hooks/useSignRecognition.ts",
+    "frontend/src/hooks/useSpeechRecognition.ts",
+    "frontend/src/hooks/useSpeechSynthesis.ts",
+    "frontend/src/i18n/I18nProvider.tsx",
+    "frontend/src/i18n/en.json",
+    "frontend/src/i18n/hi.json",
+    "frontend/src/i18n/ta.json",
+    "frontend/src/index.css",
+    "frontend/src/lib/progressStorage.ts",
+    "frontend/src/lib/translateOffline.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AuthPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/DocsPage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/modules/BasicLanguageBooksPage.tsx",
+    "frontend/src/pages/modules/GestureLibraryPage.tsx",
+    "frontend/src/pages/modules/RecorderPage.tsx",
+    "frontend/src/pages/modules/SettingsAccessibilityPage.tsx",
+    "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+    "frontend/src/pages/modules/TeachingLearningPage.tsx",
+    "frontend/src/pages/modules/VoiceToTextTranslationPage.tsx",
+    "frontend/src/sign-recognition/classifier.ts",
+    "frontend/src/sign-recognition/featureExtraction.ts",
+    "frontend/src/sign-recognition/labelMap.ts",
+    "frontend/src/state/settingsStore.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build an advanced, user-friendly, multi-language Indian Sign Language (ISL) recognition, translation, and learning website (final-year engineering project 2026) with accessibility-focused UI, real-time webcam sign recognition, voice translation, learning modules, gesture library, and basic language books supporting English/Tamil/Hindi using a mandatory 4-layer architecture (Frontend HTML/CSS/JS, Backend Flask, AI OpenCV/MediaPipe/SpeechRecognition/pyttsx3, Data layer mappings/content).",
+  "existing_features": [
+    {
+      "id": "feature-implement-app-navigation-with-three-top-level-routes-pages-1-landing-page-with-project-introduction-language-selector-and-primary-cta-buttons-for-translate-learn-and-books-2-login-guest-entry-page-using-internet-identity-for-sign-in-plus-a-guest-mode-3-home-dashboard-with-a-persistent-navigation-bar-and-card-based-layout-that-links-to-all-inner-modules",
+      "title": "Implement app navigation with three top-level routes/pages: (1) Landing page with project introduction, language selector, and primary CTA buttons for “Translate”, “Learn”, and “Books”; (2) Login/Guest entry page using Internet Identity for sign-in plus a guest mode; (3) Home dashboard with a persistent navigation bar and card-based layout that links to all inner modules.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-global-multi-language-system-supporting-english-tamil-and-hindi-for-all-ui-labels-and-learning-content-with-a-dropdown-language-control-that-updates-the-ui-dynamically-without-page-reload-and-is-extensible-to-add-more-languages-later-via-structured-translation-files",
+      "title": "Create a global multi-language system supporting English, Tamil, and Hindi for all UI labels and learning content with a dropdown language control that updates the UI dynamically without page reload, and is extensible to add more languages later via structured translation files.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-sign-language-text-voice-module-using-the-device-webcam-in-the-browser-including-start-stop-camera-controls-and-real-time-processing-provide-a-baseline-isl-recognition-pipeline-that-detects-a-hand-extracts-landmarks-and-classifies-a-limited-initial-set-spanning-alphabets-a-z-numbers-0-9-and-a-small-curated-set-of-common-words-using-rule-based-logic-designed-to-be-ml-ready-i-e-clean-separation-between-feature-extraction-and-classification",
+      "title": "Implement the “Sign Language → Text & Voice” module using the device webcam in the browser, including start/stop camera controls and real-time processing. Provide a baseline ISL recognition pipeline that detects a hand, extracts landmarks, and classifies a limited initial set spanning alphabets (A–Z), numbers (0–9), and a small curated set of common words, using rule-based logic designed to be ML-ready (i.e., clean separation between feature extraction and classification).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-text-to-speech-output-for-recognized-signs-with-a-speech-on-off-toggle-and-a-selectable-output-language-english-tamil-hindi-so-recognized-text-can-be-spoken-aloud-when-enabled",
+      "title": "Add text-to-speech output for recognized signs with a “Speech ON/OFF” toggle and a selectable output language (English/Tamil/Hindi) so recognized text can be spoken aloud when enabled.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-voice-text-translation-module-using-in-browser-microphone-capture-and-speech-recognition-to-convert-speech-to-text-and-translate-the-recognized-text-between-english-tamil-and-hindi-using-an-offline-dictionary-phrase-mapping-approach-stored-in-app-data-no-external-translation-services",
+      "title": "Implement the “Voice → Text & Translation” module using in-browser microphone capture and speech recognition to convert speech to text, and translate the recognized text between English, Tamil, and Hindi using an offline dictionary/phrase-mapping approach stored in app data (no external translation services).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-recorder-module-to-record-a-webcam-video-during-sign-practice-translation-and-b-microphone-audio-store-recordings-locally-in-the-browser-for-the-session-and-provide-playback-controls-with-a-simple-recording-list-timestamped",
+      "title": "Implement the “Recorder Module” to record (a) webcam video during sign practice/translation and (b) microphone audio, store recordings locally in the browser for the session, and provide playback controls with a simple recording list (timestamped).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-teaching-learning-module-with-step-by-step-isl-learning-paths-for-alphabets-numbers-and-common-words-including-a-practice-mode-that-uses-the-same-webcam-recognition-pipeline-to-provide-simple-feedback-e-g-correct-try-again-and-progress-tracking-per-user-signed-in-or-per-guest-session",
+      "title": "Implement the “Teaching / Learning Module” with step-by-step ISL learning paths for alphabets, numbers, and common words, including a practice mode that uses the same webcam recognition pipeline to provide simple feedback (e.g., correct/try again) and progress tracking per user (signed-in) or per guest session.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-gesture-library-module-that-lists-common-isl-gestures-with-a-visual-thumbnail-illustration-description-and-multi-language-meanings-include-search-and-filtering-by-category-alphabet-number-word-and-by-language-meaning",
+      "title": "Implement a “Gesture Library” module that lists common ISL gestures with a visual thumbnail/illustration, description, and multi-language meanings. Include search and filtering by category (alphabet/number/word) and by language meaning.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-basic-language-books-module-section-name-exactly-basic-language-books-providing-three-child-friendly-beginner-friendly-books-english-alphabets-basic-words-simple-sentences-tamil-and-hindi-content-must-be-available-in-the-selected-ui-language-where-applicable-and-be-easy-to-extend",
+      "title": "Implement the “Basic Language Books” module (section name exactly “Basic Language Books”) providing three child-friendly, beginner-friendly books: English (Alphabets, Basic words, Simple sentences), Tamil (தமிழ் எழுத்துகள், அடிப்படை சொற்கள், எளிய வாக்கியங்கள்), and Hindi (हिंदी वर्णमाला, सामान्य शब्द, सरल वाक्य). Content must be available in the selected UI language where applicable and be easy to extend.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-accessibility-settings-panel-providing-dark-mode-high-contrast-mode-large-text-option-speech-on-off-and-explicit-camera-microphone-controls-enable-disable-that-affect-the-behavior-of-the-sign-and-voice-modules",
+      "title": "Add an “Accessibility & Settings” panel providing: Dark mode, High contrast mode, Large text option, Speech ON/OFF, and explicit Camera & Microphone controls (enable/disable) that affect the behavior of the Sign and Voice modules.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-modern-colorful-child-friendly-visual-theme-across-the-app-with-smooth-but-lightweight-animations-large-buttons-icons-and-responsive-layout-use-the-user-suggested-palette-blue-purple-green-white-and-include-an-optional-dark-mode-variant-consistent-with-accessibility-settings",
+      "title": "Apply a coherent, modern, colorful, child-friendly visual theme across the app with smooth but lightweight animations, large buttons/icons, and responsive layout. Use the user-suggested palette (blue, purple, green, white) and include an optional dark mode variant consistent with accessibility settings.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-beginner-friendly-documentation-inside-the-repo-covering-architecture-overview-mapped-to-the-actual-internet-computer-stack-react-frontend-motoko-backend-module-descriptions-setup-run-instructions-and-a-final-year-project-style-readme-section-describing-innovation-scalability-and-future-ml-extensibility",
+      "title": "Add beginner-friendly documentation inside the repo covering: architecture overview mapped to the actual Internet Computer stack (React frontend + Motoko backend), module descriptions, setup/run instructions, and a final-year-project-style README section describing innovation, scalability, and future ML extensibility.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-required-generated-static-images-from-frontend-static-assets-served-from-frontend-public-assets-generated-and-use-them-consistently-in-landing-dashboard-and-module-headers-cards",
+      "title": "Render required generated static images from frontend static assets (served from frontend/public/assets/generated) and use them consistently in Landing, Dashboard, and module headers/cards.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Landing page with project intro, animated colorful accessible UI, language selector, and buttons to Translate/Learn/Books",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Login/Guest access page with simple authentication flow",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Home dashboard with navbar and card-based navigation to all modules",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Real-time ISL sign recognition via webcam (A–Z, 0–9, common words) with output as text and text-to-speech voice in English/Tamil/Hindi",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Voice-to-text and translation module supporting English/Tamil/Hindi",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Recorder module to record sign gestures and voice with playback",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Teaching/Learning module for step-by-step ISL learning (alphabets, numbers, words) with practice mode and feedback in English/Tamil/Hindi",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Gesture library with visuals + descriptions, search/filter, and multi-language meanings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Basic Language Books module (English/Tamil/Hindi) with beginner/child-friendly content for alphabets, words, and simple sentences",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Global UI language control dropdown that dynamically updates all UI/content; design to allow adding more languages later",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Accessibility & settings: dark mode, high contrast, large text, speech on/off, camera/mic controls",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Flask backend REST APIs: /login, /start-sign, /get-sign, /voice-to-text, /translate, /books, /record with threading for webcam/mic and ESC to close webcam",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Frontend implementation using only HTML/CSS/JS with files index.html/login.html/home.html/style.css/script.js and fetch() for real-time backend communication",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Project deliverables: runnable local source, architecture/module explanations, setup/run instructions, final-year ready documentation, and clean copy-paste runnable code",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-25",
+      "summary": "Implement a Motoko backend (single-actor) that stores and serves: user profiles (for signed-in users), lesson progress, gesture library metadata (including multilingual meanings), and basic books content. Provide a clear API surface callable from the React frontend for: fetching gestures, searching/filtering gestures, fetching books, and saving/restoring progress.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    }
+  ],
+  "architecturalNotes": [
+    "Mandatory 4-layer architecture: Presentation (HTML/CSS/JS), Application (Python Flask), AI/Processing (OpenCV + MediaPipe + SpeechRecognition + pyttsx3 + translation), Data (mappings/dictionaries/books metadata).",
+    "Multi-language support required: English, Tamil, Hindi; system should be extensible to add more languages later.",
+    "Frontend constraints: HTML/CSS/JS only; use fetch() for backend communication; pages/files: index.html, login.html, home.html, style.css, script.js.",
+    "Backend requirements: Flask REST APIs (/login, /start-sign, /get-sign, /voice-to-text, /translate, /books, /record); threading for webcam & microphone; ESC key closes webcam; provide requirements.txt.",
+    "Core AI stack: MediaPipe hand landmarks + OpenCV webcam capture; gesture recognition rule-based but ML-ready; speech-to-text via SpeechRecognition; text-to-speech via pyttsx3.",
+    "Accessibility-first UI: responsive, child-friendly, large icons/buttons, dark mode/high contrast/large text; speech and camera/mic controls.",
+    "Target folder structure: sign-language-advance-2026/backend (app.py, requirements.txt) and sign-language-advance-2026/frontend (index.html, login.html, home.html, style.css, script.js)."
+  ],
+  "knownIssues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Colorful hero banner with abstract hand/gesture motifs, inclusive education vibe (hero-banner.dim_1600x600.png)\n- Set of 8 friendly flat icons for modules (hand-translate, voice-translate, recorder, learn, library, books, settings, dashboard) in a cohesive style (module-icons.dim_512x512.png)\n- Simple background pattern with subtle shapes in blue/purple/green/white for light mode (bg-pattern-light.dim_1920x1080.png)\n- Simple background pattern with subtle shapes optimized for dark mode (bg-pattern-dark.dim_1920x1080.png)",
+  "generatedImages": [
+    {
+      "filename": "hero-banner.dim_1600x600.png",
+      "description": "Colorful hero banner with abstract hand/gesture motifs, inclusive education vibe",
+      "targetWidth": 1600,
+      "targetHeight": 600
+    },
+    {
+      "filename": "module-icons.dim_512x512.png",
+      "description": "Set of 8 friendly flat icons for modules (hand-translate, voice-translate, recorder, learn, library, books, settings, dashboard) in a cohesive style",
+      "targetWidth": 512,
+      "targetHeight": 512
+    },
+    {
+      "filename": "bg-pattern-light.dim_1920x1080.png",
+      "description": "Simple background pattern with subtle shapes in blue/purple/green/white for light mode",
+      "targetWidth": 1920,
+      "targetHeight": 1080
+    },
+    {
+      "filename": "bg-pattern-dark.dim_1920x1080.png",
+      "description": "Simple background pattern with subtle shapes optimized for dark mode",
+      "targetWidth": 1920,
+      "targetHeight": 1080
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Advanced Multi-Language Indian Sign Language Translation and Learning Website (2026)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0,
+  "requiresBackendChanges": true,
+  "requiresFrontendChanges": true
+}

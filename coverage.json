@@ -1,0 +1,408 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-03T17:05:32.958Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 14,
+    "implemented": 13,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement app navigation with three top-level routes/pages: (1) Landing page with project introduction, language selector, and primary CTA buttons for “Translate”, “Learn”, and “Books”; (2) Login/Guest entry page using Internet Identity for sign-in plus a guest mode; (3) Home dashboard with a persistent navigation bar and card-based layout that links to all inner modules.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/package.json",
+          "frontend/src/App.tsx",
+          "frontend/src/routes.tsx",
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/AuthPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/components/NavBar.tsx",
+          "frontend/src/components/ModuleCard.tsx",
+          "frontend/src/main.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/AuthPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/components/NavBar.tsx",
+          "frontend/src/components/ModuleCard.tsx",
+          "frontend/src/main.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Add an “Accessibility & Settings” panel providing: Dark mode, High contrast mode, Large text option, Speech ON/OFF, and explicit Camera & Microphone controls (enable/disable) that affect the behavior of the Sign and Voice modules.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/modules/SettingsAccessibilityPage.tsx",
+          "frontend/src/state/settingsStore.ts",
+          "frontend/src/hooks/useApplyA11yTheme.ts",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "frontend/src/pages/modules/VoiceToTextTranslationPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/modules/SettingsAccessibilityPage.tsx",
+          "frontend/src/state/settingsStore.ts",
+          "frontend/src/hooks/useApplyA11yTheme.ts",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "frontend/src/pages/modules/VoiceToTextTranslationPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Implement a Motoko backend (single-actor) that stores and serves: user profiles (for signed-in users), lesson progress, gesture library metadata (including multilingual meanings), and basic books content. Provide a clear API surface callable from the React frontend for: fetching gestures, searching/filtering gestures, fetching books, and saving/restoring progress.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Apply a coherent, modern, colorful, child-friendly visual theme across the app with smooth but lightweight animations, large buttons/icons, and responsive layout. Use the user-suggested palette (blue, purple, green, white) and include an optional dark mode variant consistent with accessibility settings.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/ModuleCard.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/ModuleCard.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Add beginner-friendly documentation inside the repo covering: architecture overview mapped to the actual Internet Computer stack (React frontend + Motoko backend), module descriptions, setup/run instructions, and a final-year-project-style README section describing innovation, scalability, and future ML extensibility.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/DocsPage.tsx",
+          "frontend/src/docs/content.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/DocsPage.tsx",
+          "frontend/src/docs/content.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Render required generated static images from frontend static assets (served from frontend/public/assets/generated) and use them consistently in Landing, Dashboard, and module headers/cards.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/index.css",
+          "frontend/src/pages/modules/SignToTextVoicePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/index.css",
+          "frontend/src/pages/modules/SignToTextVoicePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Create a global multi-language system supporting English, Tamil, and Hindi for all UI labels and learning content with a dropdown language control that updates the UI dynamically without page reload, and is extensible to add more languages later via structured translation files.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/i18n/en.json",
+          "frontend/src/i18n/ta.json",
+          "frontend/src/i18n/hi.json",
+          "frontend/src/i18n/I18nProvider.tsx",
+          "frontend/src/hooks/useI18n.ts",
+          "frontend/src/components/LanguageSelector.tsx",
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/components/NavBar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/i18n/en.json",
+          "frontend/src/i18n/ta.json",
+          "frontend/src/i18n/hi.json",
+          "frontend/src/i18n/I18nProvider.tsx",
+          "frontend/src/hooks/useI18n.ts",
+          "frontend/src/components/LanguageSelector.tsx",
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/components/NavBar.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement the “Sign Language → Text & Voice” module using the device webcam in the browser, including start/stop camera controls and real-time processing. Provide a baseline ISL recognition pipeline that detects a hand, extracts landmarks, and classifies a limited initial set spanning alphabets (A–Z), numbers (0–9), and a small curated set of common words, using rule-based logic designed to be ML-ready (i.e., clean separation between feature extraction and classification).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "frontend/src/hooks/useSignRecognition.ts",
+          "frontend/src/sign-recognition/labelMap.ts",
+          "frontend/src/sign-recognition/landmarkAcquisition.ts",
+          "frontend/src/sign-recognition/featureExtraction.ts",
+          "frontend/src/sign-recognition/classifier.ts",
+          "frontend/src/pages/modules/SignToTextVoicePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "frontend/src/hooks/useSignRecognition.ts",
+          "frontend/src/sign-recognition/labelMap.ts",
+          "frontend/src/sign-recognition/featureExtraction.ts",
+          "frontend/src/sign-recognition/classifier.ts",
+          "frontend/src/pages/modules/SignToTextVoicePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Add text-to-speech output for recognized signs with a “Speech ON/OFF” toggle and a selectable output language (English/Tamil/Hindi) so recognized text can be spoken aloud when enabled.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useSpeechSynthesis.ts",
+          "frontend/src/state/settingsStore.ts",
+          "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "frontend/src/pages/modules/SettingsAccessibilityPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useSpeechSynthesis.ts",
+          "frontend/src/state/settingsStore.ts",
+          "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "frontend/src/pages/modules/SettingsAccessibilityPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement the “Voice → Text & Translation” module using in-browser microphone capture and speech recognition to convert speech to text, and translate the recognized text between English, Tamil, and Hindi using an offline dictionary/phrase-mapping approach stored in app data (no external translation services).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/modules/VoiceToTextTranslationPage.tsx",
+          "frontend/src/hooks/useSpeechRecognition.ts",
+          "frontend/src/data/offlineTranslationDictionary.ts",
+          "frontend/src/lib/translateOffline.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/modules/VoiceToTextTranslationPage.tsx",
+          "frontend/src/hooks/useSpeechRecognition.ts",
+          "frontend/src/data/offlineTranslationDictionary.ts",
+          "frontend/src/lib/translateOffline.ts"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement the “Recorder Module” to record (a) webcam video during sign practice/translation and (b) microphone audio, store recordings locally in the browser for the session, and provide playback controls with a simple recording list (timestamped).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/modules/RecorderPage.tsx",
+          "frontend/src/hooks/useMediaRecorder.ts",
+          "frontend/src/pages/modules/RecorderPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/modules/RecorderPage.tsx",
+          "frontend/src/hooks/useMediaRecorder.ts",
+          "frontend/src/pages/modules/RecorderPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement the “Teaching / Learning Module” with step-by-step ISL learning paths for alphabets, numbers, and common words, including a practice mode that uses the same webcam recognition pipeline to provide simple feedback (e.g., correct/try again) and progress tracking per user (signed-in) or per guest session.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/modules/TeachingLearningPage.tsx",
+          "frontend/src/data/lessons.ts",
+          "frontend/src/lib/progressStorage.ts",
+          "frontend/src/pages/modules/TeachingLearningPage.tsx",
+          "frontend/src/pages/modules/TeachingLearningPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/modules/TeachingLearningPage.tsx",
+          "frontend/src/data/lessons.ts",
+          "frontend/src/lib/progressStorage.ts",
+          "frontend/src/pages/modules/TeachingLearningPage.tsx",
+          "frontend/src/pages/modules/TeachingLearningPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Implement a “Gesture Library” module that lists common ISL gestures with a visual thumbnail/illustration, description, and multi-language meanings. Include search and filtering by category (alphabet/number/word) and by language meaning.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/modules/GestureLibraryPage.tsx",
+          "frontend/src/api/gestureLibraryApi.ts",
+          "frontend/src/data/gestureLibrarySeed.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/modules/GestureLibraryPage.tsx",
+          "frontend/src/api/gestureLibraryApi.ts",
+          "frontend/src/data/gestureLibrarySeed.ts"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement the “Basic Language Books” module (section name exactly “Basic Language Books”) providing three child-friendly, beginner-friendly books: English (Alphabets, Basic words, Simple sentences), Tamil (தமிழ் எழுத்துகள், அடிப்படை சொற்கள், எளிய வாக்கியங்கள்), and Hindi (हिंदी वर्णमाला, सामान्य शब्द, सरल वाक्य). Content must be available in the selected UI language where applicable and be easy to extend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/modules/BasicLanguageBooksPage.tsx",
+          "frontend/src/api/booksApi.ts",
+          "frontend/src/data/booksSeed.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/modules/BasicLanguageBooksPage.tsx",
+          "frontend/src/api/booksApi.ts",
+          "frontend/src/data/booksSeed.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/bg-pattern-dark.dim_1920x1080.png",
+    "frontend/public/assets/generated/bg-pattern-light.dim_1920x1080.png",
+    "frontend/public/assets/generated/hero-banner.dim_1600x600.png",
+    "frontend/public/assets/generated/module-icons.dim_512x512.png",
+    "frontend/src/App.tsx",
+    "frontend/src/api/booksApi.ts",
+    "frontend/src/api/gestureLibraryApi.ts",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/camera/useCamera.ts",
+    "frontend/src/components/LanguageSelector.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/ModuleCard.tsx",
+    "frontend/src/components/NavBar.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/data/booksSeed.ts",
+    "frontend/src/data/gestureLibrarySeed.ts",
+    "frontend/src/data/lessons.ts",
+    "frontend/src/data/offlineTranslationDictionary.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/docs/content.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useApplyA11yTheme.ts",
+    "frontend/src/hooks/useI18n.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useMediaRecorder.ts",
+    "frontend/src/hooks/useSignRecognition.ts",
+    "frontend/src/hooks/useSpeechRecognition.ts",
+    "frontend/src/hooks/useSpeechSynthesis.ts",
+    "frontend/src/i18n/I18nProvider.tsx",
+    "frontend/src/i18n/en.json",
+    "frontend/src/i18n/hi.json",
+    "frontend/src/i18n/ta.json",
+    "frontend/src/index.css",
+    "frontend/src/lib/progressStorage.ts",
+    "frontend/src/lib/translateOffline.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AuthPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/DocsPage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/modules/BasicLanguageBooksPage.tsx",
+    "frontend/src/pages/modules/GestureLibraryPage.tsx",
+    "frontend/src/pages/modules/RecorderPage.tsx",
+    "frontend/src/pages/modules/SettingsAccessibilityPage.tsx",
+    "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+    "frontend/src/pages/modules/TeachingLearningPage.tsx",
+    "frontend/src/pages/modules/VoiceToTextTranslationPage.tsx",
+    "frontend/src/sign-recognition/classifier.ts",
+    "frontend/src/sign-recognition/featureExtraction.ts",
+    "frontend/src/sign-recognition/labelMap.ts",
+    "frontend/src/state/settingsStore.ts",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "ISL multi-language translation + learning web app (frontend plan)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add routing and core navigation: Landing, Login/Guest (Internet Identity), and Home Dashboard with persistent navbar and module cards linking to inner modules.",
+      "acceptanceCriteria": [
+        "Landing page includes intro section, language selector, and three CTA buttons that navigate to the correct modules/views.",
+        "Login page supports Internet Identity sign-in and an explicit “Continue as guest” option.",
+        "Home dashboard displays cards for each module: Sign→Text/Voice, Voice→Text/Translation, Recorder, Teaching/Learning, Gesture Library, Basic Language Books, Settings/Accessibility.",
+        "All routes are reachable via navbar and work on mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/package.json",
+          "operation": "modify",
+          "description": "Ensure required frontend routing dependencies exist (e.g., react-router-dom) and align scripts for React + TypeScript + Tailwind + React Query navigation flows."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell with route configuration for the three top-level pages (Landing, Login/Guest, Dashboard) plus nested routes for inner modules; wire persistent navbar on dashboard routes."
+        },
+        {
+          "path": "frontend/src/routes.tsx",
+          "operation": "create",
+          "description": "Centralize route constants and route metadata for navbar + card navigation to ensure all views are reachable and consistent across mobile/desktop."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Implement Landing page with intro, language selector, and primary CTAs for “Translate”, “Learn”, and “Books”, wired to the correct routes; include generated hero banner image and accessible alt text."
+        },
+        {
+          "path": "frontend/src/pages/AuthPage.tsx",
+          "operation": "create",
+          "description": "Implement Login/Guest entry page using Internet Identity sign-in plus explicit guest mode; show clear next steps into the dashboard depending on chosen mode. Use the authorization component guidance for login/logout flows and cached-data clearing; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Implement Home dashboard with persistent navbar and card-based layout linking to all inner modules; include responsive grid, large touch targets, and icons from generated module icon asset."
+        },
+        {
+          "path": "frontend/src/components/NavBar.tsx",
+          "operation": "create",
+          "description": "Create a reusable responsive navbar for dashboard and inner modules, including module links, language dropdown, and auth status actions (login/logout and guest indicator). Use the authorization component guidance for logout to clear React Query cache; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ModuleCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable large, child-friendly module card component used on the dashboard to navigate to each module route and display icon/label."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Keep React Query + InternetIdentityProvider wiring; add any additional top-level providers required by routing/i18n/settings so routes render correctly on mobile and desktop."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement global i18n for English/Tamil/Hindi with a dropdown that dynamically updates UI labels and structured translation resources to enable adding languages later.",
+      "acceptanceCriteria": [
+        "A language dropdown is visible in the main UI (landing + dashboard) and switches UI strings immediately.",
+        "All module headings, buttons, settings labels, book section headings, and gesture meanings reflect the selected language.",
+        "Translations are stored in clearly separated resources (e.g., JSON dictionaries) with a consistent key structure to allow adding new languages with minimal code changes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/i18n/en.json",
+          "operation": "create",
+          "description": "Add structured English translation dictionary (consistent keys covering navigation, modules, settings, books, gestures, errors) for dynamic UI updates."
+        },
+        {
+          "path": "frontend/src/i18n/ta.json",
+          "operation": "create",
+          "description": "Add structured Tamil translation dictionary matching English keys for dynamic UI updates."
+        },
+        {
+          "path": "frontend/src/i18n/hi.json",
+          "operation": "create",
+          "description": "Add structured Hindi translation dictionary matching English keys for dynamic UI updates."
+        },
+        {
+          "path": "frontend/src/i18n/I18nProvider.tsx",
+          "operation": "create",
+          "description": "Create an i18n provider that loads translation resources, tracks current language, and updates UI without reload; include an extension-friendly language registry design."
+        },
+        {
+          "path": "frontend/src/hooks/useI18n.ts",
+          "operation": "create",
+          "description": "Add a hook exposing t(key), currentLanguage, and setLanguage for use across pages/modules."
+        },
+        {
+          "path": "frontend/src/components/LanguageSelector.tsx",
+          "operation": "create",
+          "description": "Implement a dropdown language control (English/Tamil/Hindi) to be displayed on Landing + Dashboard/navbar and update UI dynamically."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Wire i18n strings and the LanguageSelector into the landing UI so all labels update immediately with selected language."
+        },
+        {
+          "path": "frontend/src/components/NavBar.tsx",
+          "operation": "modify",
+          "description": "Wire i18n strings and the LanguageSelector into the navbar so inner module navigation labels update immediately."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build the Sign Language → Text & Voice module using browser webcam with start/stop controls, live status, and an ML-ready recognition pipeline split into landmark acquisition, feature computation, and classification mapping.",
+      "acceptanceCriteria": [
+        "User can start and stop the camera from the module UI; camera permission errors are handled with clear instructions.",
+        "The module shows live status (camera on/off, detecting hand/no hand, current predicted label).",
+        "The recognition code is structured into distinct steps: landmark acquisition, feature computation, classification mapping.",
+        "The UI displays recognized output text and maintains a short rolling history of recognized tokens (e.g., last N predictions).",
+        "A documented, configurable mapping exists for supported labels (A–Z, 0–9, and common words) even if the initial baseline classifier recognizes only a subset reliably; unsupported labels show “Not recognized yet” rather than failing."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "operation": "create",
+          "description": "Create the Sign Language → Text & Voice module page UI: webcam preview, start/stop controls, status indicators, current predicted label, output text area, and rolling history; respect camera enable/disable setting."
+        },
+        {
+          "path": "frontend/src/hooks/useSignRecognition.ts",
+          "operation": "create",
+          "description": "Create a hook that orchestrates the real-time recognition loop against the webcam video element, exposing status (hand detected, label, errors) and a rolling prediction history."
+        },
+        {
+          "path": "frontend/src/sign-recognition/labelMap.ts",
+          "operation": "create",
+          "description": "Add a configurable label mapping covering A–Z, 0–9, and curated common words; include a clear representation for unsupported/not-yet-recognized labels."
+        },
+        {
+          "path": "frontend/src/sign-recognition/landmarkAcquisition.ts",
+          "operation": "create",
+          "description": "Implement the landmark acquisition step (browser-side) that produces a consistent landmark structure (or 'no hand') from the webcam frame, designed to be swapped with future ML-based solutions."
+        },
+        {
+          "path": "frontend/src/sign-recognition/featureExtraction.ts",
+          "operation": "create",
+          "description": "Implement feature computation from landmarks (angles/distances/relative positions) as a clean, testable step separate from classification."
+        },
+        {
+          "path": "frontend/src/sign-recognition/classifier.ts",
+          "operation": "create",
+          "description": "Implement a baseline rule-based classifier mapping computed features to a limited reliable subset; return 'Not recognized yet' for unsupported/low-confidence classifications."
+        },
+        {
+          "path": "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "operation": "modify",
+          "description": "Use the camera selected component hook to drive webcam preview and controls. Use the camera component to support browser webcam start/stop, preview refs, and error handling; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add text-to-speech output for recognized signs with Speech ON/OFF toggle and selectable output language (English/Tamil/Hindi) with graceful fallback when voices are unavailable.",
+      "acceptanceCriteria": [
+        "When Speech is ON, newly recognized tokens/sentences are spoken using the browser TTS engine.",
+        "Speech can be toggled OFF and no audio is generated while OFF.",
+        "Language selection influences the TTS voice selection when available; if a voice is not available, the UI falls back gracefully and informs the user."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSpeechSynthesis.ts",
+          "operation": "create",
+          "description": "Create a hook wrapping the browser SpeechSynthesis API: voice selection by language, queueing/cancel behavior, and availability/fallback messaging."
+        },
+        {
+          "path": "frontend/src/state/settingsStore.ts",
+          "operation": "create",
+          "description": "Add global settings state (persisted) including Speech ON/OFF and preferred speech language, shared across modules."
+        },
+        {
+          "path": "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "operation": "modify",
+          "description": "Wire recognized token updates into TTS when Speech is enabled; ensure Speech OFF stops further speech and provide user-facing fallback notice if voices for selected language are unavailable."
+        },
+        {
+          "path": "frontend/src/pages/modules/SettingsAccessibilityPage.tsx",
+          "operation": "create",
+          "description": "Create Accessibility & Settings panel UI controls including Speech ON/OFF and speech language selection shared across modules."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement Voice → Text & Translation using in-browser speech recognition and an offline translation mapping between English/Tamil/Hindi (no external translation services).",
+      "acceptanceCriteria": [
+        "User can start/stop voice recognition; microphone permission errors are handled with clear instructions.",
+        "Recognized speech text is displayed live (or as finalized transcript) in the module UI.",
+        "User can choose source/target languages among English/Tamil/Hindi and see translated output.",
+        "Translation uses a local mapping/dictionary; unknown words/phrases are surfaced clearly (e.g., highlighted or left as-is with a warning)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/modules/VoiceToTextTranslationPage.tsx",
+          "operation": "create",
+          "description": "Create Voice → Text & Translation module UI: start/stop mic recognition, transcript display, source/target language selectors (English/Tamil/Hindi), translated output, and unknown-word warnings; respect microphone enable/disable setting."
+        },
+        {
+          "path": "frontend/src/hooks/useSpeechRecognition.ts",
+          "operation": "create",
+          "description": "Add a hook for browser speech recognition (Web Speech API where available) with start/stop, interim/final transcript, and permission/unsupported-browser error messaging."
+        },
+        {
+          "path": "frontend/src/data/offlineTranslationDictionary.ts",
+          "operation": "create",
+          "description": "Add an extensible offline dictionary/phrase mapping data source supporting English↔Tamil↔Hindi translations without external services."
+        },
+        {
+          "path": "frontend/src/lib/translateOffline.ts",
+          "operation": "create",
+          "description": "Implement translation logic using the offline mapping, including unknown word/phrase handling and returning metadata for UI highlighting/warnings."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement a Recorder module to record webcam video and microphone audio during the session, store locally in-browser, and provide playback + timestamped recording list with conflict prevention.",
+      "acceptanceCriteria": [
+        "User can record webcam video and stop recording; resulting clip can be played back in the UI.",
+        "User can record voice audio and stop recording; resulting clip can be played back in the UI.",
+        "A list of recordings is shown with basic metadata (type, created time, duration if available).",
+        "Recording UI clearly indicates active recording state and prevents conflicting operations (e.g., starting two recordings at once without warning)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/modules/RecorderPage.tsx",
+          "operation": "create",
+          "description": "Create Recorder module UI for webcam video recording and microphone audio recording with clear active-state indicators, playback controls, and a timestamped recordings list; respect camera/microphone enable/disable settings."
+        },
+        {
+          "path": "frontend/src/hooks/useMediaRecorder.ts",
+          "operation": "create",
+          "description": "Add a hook that wraps MediaRecorder for audio/video capture, returns blobs/URLs, supports stop/cancel, and enforces conflict prevention (one active recording at a time)."
+        },
+        {
+          "path": "frontend/src/pages/modules/RecorderPage.tsx",
+          "operation": "modify",
+          "description": "Use the camera selected component hook for a stable webcam preview before/during recording. Use the camera component to support preview and start/stop readiness checks; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement Teaching/Learning module with step-by-step lessons (alphabets, numbers, common words), practice mode using the same recognition pipeline for feedback, and progress tracking for signed-in users or guest session.",
+      "acceptanceCriteria": [
+        "Learning content is organized into lessons (alphabets, numbers, words) with next/previous navigation.",
+        "Practice mode prompts the user for a target sign and provides feedback based on recognition output.",
+        "Signed-in users have their lesson progress saved and restored on reload; guest progress persists only for the session (or via local storage if chosen).",
+        "All lesson instructions and content are available in English/Tamil/Hindi via the language control."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/modules/TeachingLearningPage.tsx",
+          "operation": "create",
+          "description": "Create Teaching/Learning module UI: lesson lists for alphabets/numbers/words, next/previous navigation, and practice mode view with target prompt and feedback (correct/try again)."
+        },
+        {
+          "path": "frontend/src/data/lessons.ts",
+          "operation": "create",
+          "description": "Add structured, extensible lesson content definitions (alphabets, numbers, common words) referenced by the learning module; integrate i18n keys for instructions and UI labels."
+        },
+        {
+          "path": "frontend/src/lib/progressStorage.ts",
+          "operation": "create",
+          "description": "Implement progress persistence abstraction: guest storage (session or local storage) and signed-in storage adapter stub that can be wired to backend capability when available without refactoring UI."
+        },
+        {
+          "path": "frontend/src/pages/modules/TeachingLearningPage.tsx",
+          "operation": "modify",
+          "description": "Integrate webcam practice mode with the same recognition hook used by Sign→Text; show live recognition status and compute simple correctness feedback against the target sign."
+        },
+        {
+          "path": "frontend/src/pages/modules/TeachingLearningPage.tsx",
+          "operation": "modify",
+          "description": "Use the camera selected component hook for practice preview and controls. Use the camera component to support webcam capture/preview and error handling; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement Gesture Library module with visuals, multilingual meanings, search, category filtering, and client-side caching for responsiveness.",
+      "acceptanceCriteria": [
+        "Gesture list renders with visuals, a primary label, and meanings in English/Tamil/Hindi.",
+        "Search filters results as the user types.",
+        "Filters allow at least: category (alphabet/number/word) and a language selector for meaning display.",
+        "Gesture data is fetched from the backend and cached client-side for responsiveness."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/modules/GestureLibraryPage.tsx",
+          "operation": "create",
+          "description": "Create Gesture Library module UI: gesture list with thumbnails/illustrations, description, multilingual meanings, search-as-you-type, and category + meaning-language filters."
+        },
+        {
+          "path": "frontend/src/api/gestureLibraryApi.ts",
+          "operation": "create",
+          "description": "Implement a React Query-backed data layer for fetching and caching gesture library data; structure it to support backend capability calls when present and provide a safe fallback (e.g., local seed data) for guest/offline use."
+        },
+        {
+          "path": "frontend/src/data/gestureLibrarySeed.ts",
+          "operation": "create",
+          "description": "Add a small curated seed set of gestures with multilingual meanings (English/Tamil/Hindi) and categories (alphabet/number/word) to enable UI/testing while backend capability is integrated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement the “Basic Language Books” module (name exactly “Basic Language Books”) showing three beginner books (English/Tamil/Hindi) with curated content, readable typography, and an extensible single-source content model.",
+      "acceptanceCriteria": [
+        "Module displays three book entries (English/Tamil/Hindi) with the specified sections.",
+        "Each book section shows curated sample content (not empty) and uses readable typography and spacing suitable for children/beginners.",
+        "Book content is served from backend data structures (not hardcoded only in UI) and can be extended by editing a single data source.",
+        "UI language dropdown updates headings/labels while preserving native-script content for Tamil/Hindi sections where appropriate."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/modules/BasicLanguageBooksPage.tsx",
+          "operation": "create",
+          "description": "Create “Basic Language Books” module UI with three book entries (English/Tamil/Hindi) and their required sections; apply child-friendly typography/spacing and ensure UI labels respond to i18n language selection."
+        },
+        {
+          "path": "frontend/src/api/booksApi.ts",
+          "operation": "create",
+          "description": "Implement a React Query-backed data layer for fetching/caching books content; structure it for backend capability integration when present and fallback to a single local data source for guest/offline."
+        },
+        {
+          "path": "frontend/src/data/booksSeed.ts",
+          "operation": "create",
+          "description": "Add a single-source, easily extensible books content seed (English/Tamil/Hindi) with curated sample content (non-empty), preserving native-script content for Tamil/Hindi sections."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add an Accessibility & Settings panel with dark mode, high contrast, large text, Speech ON/OFF, and camera/microphone enable/disable controls that affect Sign and Voice modules.",
+      "acceptanceCriteria": [
+        "Dark mode toggles overall theme and persists across reloads for signed-in users (or via local storage for guests).",
+        "High contrast mode and large text mode apply globally and meet basic readability expectations (no low-contrast text).",
+        "Camera and microphone can be disabled from settings; modules respect the setting (do not attempt to access devices when disabled) and show guidance.",
+        "Speech ON/OFF is wired to TTS usage across modules."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/modules/SettingsAccessibilityPage.tsx",
+          "operation": "modify",
+          "description": "Implement the full settings panel UI: Dark mode, High contrast, Large text, Speech ON/OFF, Camera enable/disable, Microphone enable/disable; ensure settings are clear and child-friendly."
+        },
+        {
+          "path": "frontend/src/state/settingsStore.ts",
+          "operation": "modify",
+          "description": "Extend global persisted settings to include dark/high-contrast/large-text, camera/mic enable flags, reduced-motion preference, and speech preferences; expose getters/setters for modules to respect."
+        },
+        {
+          "path": "frontend/src/hooks/useApplyA11yTheme.ts",
+          "operation": "create",
+          "description": "Add a hook that applies global CSS classes/attributes for dark mode, high contrast, and large text, and respects reduced motion where feasible."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the accessibility theme application hook at the app shell level so settings apply globally across landing, login, dashboard, and all modules."
+        },
+        {
+          "path": "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "operation": "modify",
+          "description": "Respect camera enable/disable setting: prevent camera access when disabled and show guidance; keep status UI consistent with settings."
+        },
+        {
+          "path": "frontend/src/pages/modules/VoiceToTextTranslationPage.tsx",
+          "operation": "modify",
+          "description": "Respect microphone enable/disable setting: prevent mic access when disabled and show guidance; keep status UI consistent with settings."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Apply a coherent, modern, colorful, child-friendly theme with blue/purple/green/white palette, responsive layout, large buttons/icons, and lightweight animations with an optional dark mode variant.",
+      "acceptanceCriteria": [
+        "UI is consistently themed across landing, login, dashboard, and all modules (typography, spacing, color tokens).",
+        "Cards and primary actions are large and touch-friendly on mobile.",
+        "Animations do not block interaction and respect reduced motion where feasible (or can be disabled via a setting).",
+        "Dark mode looks intentional (not inverted-only) and keeps contrast readable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global Tailwind/CSS variable theme tokens for light/dark modes using the requested palette; include high-contrast and large-text modifiers and reduced-motion friendly defaults."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens/utilities as needed to support the child-friendly palette, larger radii, touch-friendly spacing, and lightweight animations consistent across the app."
+        },
+        {
+          "path": "frontend/src/components/ModuleCard.tsx",
+          "operation": "modify",
+          "description": "Apply consistent card styling (large icon, large label, spacing) and lightweight animations that respect reduced-motion settings."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Ensure dashboard layout is responsive and uses the global theme consistently (grid breakpoints, spacing, typography)."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Ensure landing page hero + CTAs use the global theme consistently (colors, large buttons, responsive layout)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add beginner-friendly documentation accessible within the frontend codebase describing architecture/modules, setup/run basics, and guidance for extending languages/gestures and future ML improvements.",
+      "acceptanceCriteria": [
+        "README includes: prerequisites, local run steps, and how to use each module.",
+        "Documentation explicitly explains how the app’s layers map to this project’s actual implementation (frontend, backend canister, client-side processing).",
+        "Docs describe how to extend gestures, add a new language, and improve the classifier in future work."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DocsPage.tsx",
+          "operation": "create",
+          "description": "Create an in-app documentation page that describes module usage, architecture mapping (React frontend + Motoko backend + client-side recognition), and extensibility notes for future ML and language expansion."
+        },
+        {
+          "path": "frontend/src/docs/content.ts",
+          "operation": "create",
+          "description": "Add structured documentation content (architecture overview, module descriptions, setup/run notes, scalability/innovation section) used by the Docs page to keep documentation easy to maintain."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Docs page into routing and dashboard navigation without adding unnecessary new top-level pages beyond the required three; place access under dashboard inner navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Wire required generated static images from frontend/public/assets/generated into Landing, Dashboard, and module headers/cards with responsive behavior and accessible alt text.",
+      "acceptanceCriteria": [
+        "Generated images are placed under frontend/public/assets/generated and referenced by the UI.",
+        "Landing page and dashboard show the generated hero/banner and module icons.",
+        "Images are responsive (no overflow) and include accessible alt text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Reference and render frontend/public/assets/generated/hero-banner.dim_1600x600.png and set responsive sizing plus accessible alt text; optionally incorporate frontend/public/assets/generated/bg-pattern-light.dim_1920x1080.png as a background treatment via existing global/theme styling."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Render module icon visuals consistently using frontend/public/assets/generated/module-icons.dim_512x512.png within module cards; ensure images are responsive and include accessible alt text per module."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Wire background patterns for light/dark modes using frontend/public/assets/generated/bg-pattern-light.dim_1920x1080.png and frontend/public/assets/generated/bg-pattern-dark.dim_1920x1080.png through global theme classes so they apply consistently."
+        },
+        {
+          "path": "frontend/src/pages/modules/SignToTextVoicePage.tsx",
+          "operation": "modify",
+          "description": "Add a module header visual consistent with dashboard cards using frontend/public/assets/generated/module-icons.dim_512x512.png and accessible alt text; ensure no overflow on mobile."
+        }
+      ]
+    }
+  ]
+}
